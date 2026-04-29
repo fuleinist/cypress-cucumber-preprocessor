@@ -19,4 +19,11 @@ export default interface ICustomWorld {
   runCypress(options?: ExtraOptions): Promise<void>;
 
   runMergeMessages(options?: ExtraOptions): Promise<void>;
+
+  runCommand(options: {
+    cmd: string;
+    args: string[];
+    extraEnv: Record<string, string>;
+    expectedExitCode?: number;
+  }): Promise<void>;
 }

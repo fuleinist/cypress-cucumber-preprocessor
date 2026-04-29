@@ -1,6 +1,7 @@
 import assert from "node:assert";
 import fs from "node:fs/promises";
 import path from "node:path";
+import process from "node:process";
 
 import { After, Before, formatterHelpers } from "@cucumber/cucumber";
 
@@ -99,6 +100,12 @@ Before({ tags: "not @no-default-plugin" }, async function () {
               plugins: [createEsbuildPlugin(config)],
             })
           );
+
+          on('before:browser:launch', (browser = {}, launchOptions) => {
+            launchOptions.args.push('--disable-crash-reporter', '--crash-dumps-dir=/dev/null')
+
+            return launchOptions
+          })
 
           return config;
         };
