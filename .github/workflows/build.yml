@@ -53,6 +53,10 @@ jobs:
           npm install --engine-strict && \
           npm install --no-save cypress@${{ matrix.cypress-version }} && \
           env -u CYPRESS_INSTALL_BINARY npx cypress install
+      - name: Disable coredumps
+        run: ulimit -c 0
+      - name: Read coredumps
+        run: ulimit -c
       - name: Build
         run: npm run build
       - name: Test
