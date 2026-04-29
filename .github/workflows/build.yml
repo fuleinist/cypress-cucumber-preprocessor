@@ -54,7 +54,7 @@ jobs:
           npm install --no-save cypress@${{ matrix.cypress-version }} && \
           env -u CYPRESS_INSTALL_BINARY npx cypress install
       - name: Disable coredumps
-        run: ulimit -c 0
+        run: echo “ulimit -c 0” >> ~/.bashrc
       - name: Read coredumps
         run: ulimit -c
       - name: Build
