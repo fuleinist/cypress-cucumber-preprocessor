@@ -8,13 +8,13 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     container:
       image: cypress/browsers:node-24.13.0-chrome-143.0.7499.192-1-ff-147.0-edge-143.0.3650.139-1
     strategy:
       fail-fast: false
       matrix:
-        cypress-version: ["^14.0.0"]
+        cypress-version: ["^15.0.0"]
     steps:
       - uses: actions/setup-node@v6
         with:
