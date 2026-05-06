@@ -10,12 +10,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     container:
-      image: cypress/browsers:latest
-      options: --ulimit core=0
+      image: cypress/browsers:node-24.14.0-chrome-145.0.7632.116-1-ff-148.0-edge-145.0.3800.70-1
     strategy:
       fail-fast: false
       matrix:
-        cypress-version: ["^15.0.0"]
+        cypress-version: ["^14.0.0"]
     steps:
       - uses: actions/setup-node@v6
         with:

@@ -79,7 +79,7 @@ When(
 
 When(
   "I run cypress with a chromium-family browser",
-  { timeout: 5 * 60 * 1000 },
+  { timeout: 60 * 1000 },
   async function (this: ICustomWorld) {
     /**
      * Chrome is installed in CI, Chromium is installed in my (maintainer) environment.
@@ -89,11 +89,6 @@ When(
     });
   },
 );
-
-When("I print ulimit", async function (this: ICustomWorld) {
-  const { stdout } = await execAsync("ulimit -c");
-  console.log(stdout);
-});
 
 When(
   "I merge the messages reports",

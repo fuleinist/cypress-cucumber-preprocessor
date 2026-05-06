@@ -61,7 +61,6 @@ Feature: browser crash
           });
         });
         """
-      When I print ulimit
       When I run cypress with a chromium-family browser
       Then it fails
       And the output should contain
