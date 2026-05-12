@@ -9,8 +9,6 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-22.04
-    container:
-      image: cypress/browsers:node-24.13.0-chrome-143.0.7499.192-1-ff-147.0-edge-143.0.3650.139-1
     strategy:
       fail-fast: false
       matrix:
@@ -31,8 +29,6 @@ jobs:
         with:
           path: ~/.cache/Cypress
           key: cypress-linux@${{ matrix.cypress-version }}
-      - name: Change owner
-        run: "chown root: ."
       - name: Dependencies
         env:
           CYPRESS_INSTALL_BINARY: "0"
