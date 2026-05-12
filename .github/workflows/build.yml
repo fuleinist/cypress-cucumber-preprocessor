@@ -39,7 +39,9 @@ jobs:
       - name: Build
         run: npm run build
       - name: Test
-        run: npx cucumber-js features/browser_crash.feature:46
+        run: |
+          ulimit -c 0
+          npx cucumber-js features/browser_crash.feature:46
       - name: Versions
         run: |
           npx cypress --version
