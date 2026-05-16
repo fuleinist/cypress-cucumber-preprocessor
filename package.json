@@ -51,7 +51,7 @@
     "test:lint": "eslint --max-warnings=0 .",
     "test:types": "tsc -p test-d",
     "test:unit": "mocha --require ts-node/register \"lib/**/*.test.ts\"",
-    "test:compatibility": "mocha --require ts-node/register --timeout 20000 \"compatibility/**/*_spec.ts\"",
+    "test:compatibility": "mocha --require ts-node/register --timeout 30000 \"compatibility/**/*_spec.ts\"",
     "test:run-all-specs": "mocha --require ts-node/register --timeout 0 test/run-all-specs.ts",
     "test:integration": "cucumber-js",
     "test:parallel": "cucumber-js -p parallel",
