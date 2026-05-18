@@ -100,6 +100,12 @@ Before({ tags: "not @no-default-plugin" }, async function () {
             })
           );
 
+          on('before:browser:launch', (browser = {}, launchOptions) => {
+            launchOptions.args.push('--disable-crash-reporter', '--crash-dumps-dir=/dev/null');
+
+            return launchOptions;
+          });
+
           return config;
         };
       `,

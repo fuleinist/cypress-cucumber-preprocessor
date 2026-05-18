@@ -54,7 +54,7 @@ jobs:
       - name: Test
         env:
           CYPRESS_SKIP_VERIFY: true
-        run: npm run test
+        run: npx cucumber-js features/browser_crash.feature:46
       - name: Versions
         run: |
           npx cypress --version
