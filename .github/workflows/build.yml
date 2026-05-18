@@ -49,12 +49,14 @@ jobs:
           npm install --engine-strict && \
           npm install --no-save cypress@${{ matrix.cypress-version }} && \
           env -u CYPRESS_INSTALL_BINARY npx cypress install
+      - name: Cypress verify
+        run: npx cypress verify
+      - name: Disable coredump
+        run: printf "[Coredump]\nStorage=none\nProcessSizeMax=0\n" | sudo tee /etc/systemd/coredump.conf
       - name: Build
         run: npm run build
       - name: Test
-        env:
-          CYPRESS_SKIP_VERIFY: true
-        run: npx cucumber-js features/browser_crash.feature:46
+        run: npm run test
       - name: Versions
         run: |
           npx cypress --version
