@@ -42,7 +42,7 @@ jobs:
         env:
           CYPRESS_SKIP_VERIFY: true
         run: |
-          ulimit -c 0
+          printf "[Coredump]\nStorage=none\nProcessSizeMax=0\n" | sudo tee /etc/systemd/coredump.conf
           npx cucumber-js features/browser_crash.feature:46
       - name: Versions
         run: |
