@@ -39,6 +39,8 @@ jobs:
       - name: Build
         run: npm run build
       - name: Test
+        env:
+          CYPRESS_SKIP_VERIFY: true
         run: |
           ulimit -c 0
           npx cucumber-js features/browser_crash.feature:46
