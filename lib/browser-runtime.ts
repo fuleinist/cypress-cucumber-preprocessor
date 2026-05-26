@@ -740,7 +740,13 @@ function createPickle(context: CompositionContext, pickle: messages.Pickle) {
             return runStepWithLogGroup({
               fn: dryRun
                 ? noopFn
-                : () => registry.runCaseHook(this, hook, options),
+                : () => {
+                    try {
+                      return registry.runCaseHook(this, hook, options);
+                    } catch (e) {
+                      return Promise.reject(e);
+                    }
+                  },
               keyword: hook.keyword,
               text: createStepDescription(hook),
             })
